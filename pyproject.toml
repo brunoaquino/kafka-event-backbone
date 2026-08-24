@@ -1,0 +1,57 @@
+[project]
+name = "kafka-event-backbone"
+version = "0.1.0"
+description = "Two services, one topic, schema, idempotent consumer."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Bruno Carvalho de Aquino" },
+]
+keywords = ["kafka", "redpanda", "events", "json-schema", "idempotency", "integration"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "jsonschema>=4.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+broker = [
+    "kafka-python>=2.0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/brunoaquino/kafka-event-backbone"
+Issues = "https://github.com/brunoaquino/kafka-event-backbone/issues"
+
+[project.scripts]
+orders-produce = "kafka_event_backbone.orders.__main__:main"
+fulfillment-consume = "kafka_event_backbone.fulfillment.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
